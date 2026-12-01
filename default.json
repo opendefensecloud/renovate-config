@@ -55,17 +55,9 @@
       "addLabels": ["ok-to-image", "ok-to-e2e"]
     },
     {
-      "description": "Group every opendefensecloud/dev-kit pin (Makefile, flake.nix, GitHub Actions and reusable workflows) into one PR. Renovate can't update flake.lock for the flake input, so the PR needs one commit from a human",
+      "description": "Group every opendefensecloud/dev-kit pin (Makefile, flake.nix, GitHub Actions and reusable workflows) into one PR. dev-kit's renovate-dev-kit-lock workflow relocks flake.lock on the PR",
       "matchPackageNames": ["opendefensecloud/dev-kit"],
       "groupName": "dev-kit"
-    },
-    {
-      "description": "Tell dev-kit PRs that change the flake input to run nix flake update dev-kit: only those need the flake.lock commit",
-      "matchPackageNames": ["opendefensecloud/dev-kit"],
-      "matchFileNames": ["**/flake.nix"],
-      "prBodyNotes": [
-        "This PR bumps the dev-kit flake input but not `flake.lock`. Run `nix flake update dev-kit` on this branch and push the result. Until then, CI jobs that check for a clean working tree fail, because `nix develop` rewrites the lock."
-      ]
     },
     {
       "description": "Don't pin digests for the helm version that azure/setup-helm installs: Renovate reads its version input as a github-releases dependency named helm",
