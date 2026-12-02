@@ -1,41 +1,9 @@
 name: Conventional Commits
-
 on:
   pull_request:
-    branches: ["main"]
     types: [opened, edited, synchronize, reopened]
-
 permissions:
   pull-requests: read
-
 jobs:
-  pr-title:
-    name: PR Title
-    runs-on: ubuntu-latest
-    steps:
-      - uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          types: |
-            feat
-            fix
-            docs
-            chore
-            refactor
-            test
-            ci
-            perf
-            revert
-          requireScope: false
-
-  commitlint:
-    name: Commit Messages
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6
-        with:
-          configFile: .commitlintrc.yml
+  conventional-commits:
+    uses: opendefensecloud/dev-kit/.github/workflows/conventional-commits.yml@66e0c82ff85c5c73a090c5743ed1573629053c5c # v5.1.0
